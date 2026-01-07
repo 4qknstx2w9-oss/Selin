@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Selin 💖</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
 
 <style>
 body {
@@ -20,52 +20,55 @@ body {
 }
 
 .card {
-  background: rgba(255,255,255,0.9);
-  padding: 40px;
+  background: rgba(255,255,255,0.95);
+  padding: 35px;
   border-radius: 20px;
   text-align: center;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+  z-index: 2;
 }
 
 h1 {
-  font-size: 32px;
   color: #e75480;
+  font-size: 30px;
 }
 
 button {
   font-size: 18px;
   padding: 12px 25px;
-  margin: 15px;
+  margin: 10px;
   border: none;
-  border-radius: 30px;
+  border-radius: 25px;
   cursor: pointer;
 }
 
-#yes {
-  background: #ff5c8a;
-  color: white;
-}
+#yes { background: #ff5c8a; color: white; }
+#no { background: #ddd; }
+#musicBtn { background: #e75480; color: white; }
 
-#no {
-  background: #ccc;
-  position: absolute;
-}
-
-#musicBtn {
-  background: #e75480;
-  color: white;
+.message {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 36px;
+  color: #e75480;
+  opacity: 0;
+  transition: opacity 1s ease;
+  z-index: 3;
 }
 
 .heart {
   position: fixed;
-  font-size: 24px;
+  font-size: 20px;
   color: #ff5c8a;
-  animation: float 4s linear forwards;
+  animation: float 5s linear forwards;
+  opacity: 0.8;
 }
 
 @keyframes float {
-  from { transform: translateY(0); opacity: 1; }
-  to { transform: translateY(-200px); opacity: 0; }
+  from { transform: translateY(0); opacity: 0.8; }
+  to { transform: translateY(-250px); opacity: 0; }
 }
 </style>
 </head>
@@ -76,13 +79,14 @@ button {
   <h1>Selin,<br>Beni seviyor musun? 💗</h1>
 
   <button id="yes">Evet 💖</button>
-  <button id="no">Hayır 🙃</button>
-  <br>
+  <button id="no">Hayır 🙃</button><br>
   <button id="musicBtn">🎵 Müziği Aç</button>
 </div>
 
-<audio id="music" preload="auto">
-  <source src="https://files.catbox.moe/9p1x6r.mp3" type="audio/mpeg">
+<div class="message" id="msg">Seni seviyorum Selin 💖</div>
+
+<audio id="music">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
 </audio>
 
 <script>
@@ -90,22 +94,28 @@ const noBtn = document.getElementById("no");
 const yesBtn = document.getElementById("yes");
 const musicBtn = document.getElementById("musicBtn");
 const music = document.getElementById("music");
+const msg = document.getElementById("msg");
 
-noBtn.addEventListener("mouseover", () => {
-  noBtn.style.left = Math.random() * 80 + "vw";
-  noBtn.style.top = Math.random() * 80 + "vh";
-});
+function moveNo() {
+  noBtn.style.position = "fixed";
+  noBtn.style.left = Math.random() * 70 + "vw";
+  noBtn.style.top = Math.random() * 70 + "vh";
+}
+
+noBtn.addEventListener("touchstart", moveNo);
+noBtn.addEventListener("click", moveNo);
 
 yesBtn.addEventListener("click", () => {
-  for (let i = 0; i < 25; i++) {
-    const heart = document.createElement("div");
-    heart.className = "heart";
-    heart.innerText = "SELİN 💖";
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.top = "100vh";
-    document.body.appendChild(heart);
+  msg.style.opacity = 1;
 
-    setTimeout(() => heart.remove(), 4000);
+  for (let i = 0; i < 10; i++) {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerText = "SELİN 💖";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.top = "100vh";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 5000);
   }
 });
 
