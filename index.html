@@ -20,11 +20,11 @@ body {
 }
 
 .card {
-  background: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.9);
   padding: 40px;
   border-radius: 20px;
   text-align: center;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
 }
 
 h1 {
@@ -39,7 +39,6 @@ button {
   border: none;
   border-radius: 30px;
   cursor: pointer;
-  transition: all 0.3s ease;
 }
 
 #yes {
@@ -49,36 +48,24 @@ button {
 
 #no {
   background: #ccc;
+  position: absolute;
 }
 
-#no:hover {
-  position: absolute;
-  left: Math.random()*80 + "vw";
-  top: Math.random()*80 + "vh";
+#musicBtn {
+  background: #e75480;
+  color: white;
 }
 
 .heart {
   position: fixed;
-  color: #ff5c8a;
   font-size: 24px;
+  color: #ff5c8a;
   animation: float 4s linear forwards;
 }
 
 @keyframes float {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-200px);
-  }
-}
-
-#musicBtn {
-  margin-top: 20px;
-  background: #e75480;
-  color: white;
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-200px); opacity: 0; }
 }
 </style>
 </head>
@@ -90,20 +77,27 @@ button {
 
   <button id="yes">Evet 💖</button>
   <button id="no">Hayır 🙃</button>
-
   <br>
   <button id="musicBtn">🎵 Müziği Aç</button>
 </div>
 
-<audio id="music" loop>
+<audio id="music" preload="auto">
   <source src="https://files.catbox.moe/9p1x6r.mp3" type="audio/mpeg">
 </audio>
 
 <script>
+const noBtn = document.getElementById("no");
 const yesBtn = document.getElementById("yes");
+const musicBtn = document.getElementById("musicBtn");
+const music = document.getElementById("music");
+
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.left = Math.random() * 80 + "vw";
+  noBtn.style.top = Math.random() * 80 + "vh";
+});
 
 yesBtn.addEventListener("click", () => {
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < 25; i++) {
     const heart = document.createElement("div");
     heart.className = "heart";
     heart.innerText = "SELİN 💖";
@@ -111,14 +105,9 @@ yesBtn.addEventListener("click", () => {
     heart.style.top = "100vh";
     document.body.appendChild(heart);
 
-    setTimeout(() => {
-      heart.remove();
-    }, 4000);
+    setTimeout(() => heart.remove(), 4000);
   }
 });
-
-const musicBtn = document.getElementById("musicBtn");
-const music = document.getElementById("music");
 
 musicBtn.addEventListener("click", () => {
   music.play();
