@@ -1,133 +1,128 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <title>Selin</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Arial', sans-serif;
-      background: #f7efe9;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      overflow: hidden;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selin 💖</title>
 
-    .card {
-      text-align: center;
-      background: #fff;
-      padding: 30px;
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-      width: 90%;
-      max-width: 400px;
-    }
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 
-    h1 {
-      font-size: 32px;
-      margin-bottom: 10px;
-    }
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Playfair Display', serif;
+  background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
 
-    p {
-      font-size: 16px;
-      color: #555;
-    }
+.card {
+  background: rgba(255,255,255,0.85);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
 
-    .buttons {
-      margin-top: 25px;
-      position: relative;
-      height: 60px;
-    }
+h1 {
+  font-size: 32px;
+  color: #e75480;
+}
 
-    button {
-      padding: 10px 20px;
-      border: none;
-      border-radius: 20px;
-      font-size: 16px;
-      cursor: pointer;
-      position: absolute;
-    }
+button {
+  font-size: 18px;
+  padding: 12px 25px;
+  margin: 15px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
 
-    #yes {
-      background: #ff7aa2;
-      color: white;
-      left: 50%;
-      transform: translateX(-50%);
-    }
+#yes {
+  background: #ff5c8a;
+  color: white;
+}
 
-    #no {
-      background: #ddd;
-      color: #333;
-      right: 20px;
-    }
+#no {
+  background: #ccc;
+}
 
-    .heart {
-      position: absolute;
-      color: #ff4d6d;
-      font-size: 20px;
-      animation: float 3s ease-in infinite;
-    }
+#no:hover {
+  position: absolute;
+  left: Math.random()*80 + "vw";
+  top: Math.random()*80 + "vh";
+}
 
-    @keyframes float {
-      0% { transform: translateY(0); opacity: 1; }
-      100% { transform: translateY(-100px); opacity: 0; }
-    }
+.heart {
+  position: fixed;
+  color: #ff5c8a;
+  font-size: 24px;
+  animation: float 4s linear forwards;
+}
 
-    .message {
-      margin-top: 20px;
-      font-weight: bold;
-      color: #ff4d6d;
-    }
-  </style>
+@keyframes float {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-200px);
+  }
+}
+
+#musicBtn {
+  margin-top: 20px;
+  background: #e75480;
+  color: white;
+}
+</style>
 </head>
+
 <body>
 
-  <!-- Arka plan müzik -->
-  <audio autoplay loop volume="0.2">
-    <source src="https://files.catbox.moe/6d2k3j.mp3" type="audio/mpeg">
-  </audio>
+<div class="card">
+  <h1>Selin,<br>Beni seviyor musun? 💗</h1>
 
-  <div class="card">
-    <h1>Selin</h1>
-    <p>Bu site sadece sana ait.</p>
+  <button id="yes">Evet 💖</button>
+  <button id="no">Hayır 🙃</button>
 
-    <p><strong>Beni seviyor musun?</strong></p>
+  <br>
+  <button id="musicBtn">🎵 Müziği Aç</button>
+</div>
 
-    <div class="buttons">
-      <button id="yes">Evet 💗</button>
-      <button id="no">Hayır 🙈</button>
-    </div>
-
-    <div class="message" id="msg"></div>
-  </div>
+<audio id="music" loop>
+  <source src="https://files.catbox.moe/9p1x6r.mp3" type="audio/mpeg">
+</audio>
 
 <script>
-  const yesBtn = document.getElementById("yes");
-  const noBtn = document.getElementById("no");
-  const msg = document.getElementById("msg");
+const yesBtn = document.getElementById("yes");
 
-  yesBtn.onclick = () => {
-    msg.innerText = "Ben de seni seviyorum Selin 💖";
-    for (let i = 0; i < 20; i++) {
-      const heart = document.createElement("div");
-      heart.className = "heart";
-      heart.innerText = "❤️";
-      heart.style.left = Math.random() * 100 + "vw";
-      heart.style.top = "80vh";
-      document.body.appendChild(heart);
-      setTimeout(() => heart.remove(), 3000);
-    }
-  };
+yesBtn.addEventListener("click", () => {
+  for (let i = 0; i < 20; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "SELİN 💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "100vh";
+    document.body.appendChild(heart);
 
-  noBtn.onmouseover = () => {
-    const x = Math.random() * 250;
-    const y = Math.random() * 40;
-    noBtn.style.left = x + "px";
-    noBtn.style.top = y + "px";
-  };
+    setTimeout(() => {
+      heart.remove();
+    }, 4000);
+  }
+});
+
+const musicBtn = document.getElementById("musicBtn");
+const music = document.getElementById("music");
+
+musicBtn.addEventListener("click", () => {
+  music.play();
+});
 </script>
 
 </body>
